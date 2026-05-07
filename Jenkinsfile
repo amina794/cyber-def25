@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         DOCKERHUB_CREDENTIALS = credentials('dockerhub-credentials')
-        IMAGE_NAME = "your-dockerhub-username/cyber-def25"
+        IMAGE_NAME = "kanwalamina/cyber-def25"
         IMAGE_TAG = "latest"
     }
 
@@ -40,7 +40,7 @@ pipeline {
         stage('Run with Docker Compose') {
             steps {
                 echo 'Running malware detection container...'
-                sh 'docker compose up --abort-on-container-exit'
+                sh 'docker-compose up --abort-on-container-exit'
             }
         }
 
@@ -55,13 +55,13 @@ pipeline {
     post {
         always {
             echo 'Cleaning up...'
-            sh 'docker compose down || true'
+            sh 'docker-compose down || true'
         }
         success {
-            echo '✅ Pipeline completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
         failure {
-            echo '❌ Pipeline failed. Check logs above.'
+            echo 'Pipeline failed. Check logs above.'
         }
     }
 }

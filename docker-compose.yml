@@ -1,0 +1,10 @@
+version: "3.8"
+
+services:
+  malware-detector:
+    image: your-dockerhub-username/cyber-def25:latest
+    container_name: malware_detection_container
+    volumes:
+      - ./network_logs:/input/logs
+      - ./output:/output
+    restart: "no"

@@ -18,11 +18,10 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Docker image...'
-                sh 'docker build -t ${IMAGE_NAME}:${IMAGE_TAG} .'
+                echo 'Building Docker image (no cache)...'
+                sh 'docker build --no-cache -t ${IMAGE_NAME}:${IMAGE_TAG} .'
             }
         }
-
         stage('Login to Docker Hub') {
             steps {
                 echo 'Logging into Docker Hub...'
